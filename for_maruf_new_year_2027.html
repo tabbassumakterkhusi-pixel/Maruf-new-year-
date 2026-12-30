@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Maruf — New Year 2027</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
+    font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;
+    color:#4b2636;background:radial-gradient(circle at top,#fff4f5,#f6dfe8 65%,#ead3e0)}
+  .wrap{width:min(100%,440px);text-align:center}
+  .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:#956477;margin-bottom:18px}
+  h1{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:0 0 8px}
+  .sub{font-size:14px;color:#886475;margin:0 0 28px}
+  button{border:0;background:none;padding:0;width:100%;cursor:pointer;color:inherit}
+  .envelope{position:relative;height:235px;border-radius:14px;background:#bd718c;
+    box-shadow:0 18px 40px #8f52652b;overflow:hidden;transition:transform .25s}
+  .envelope:before{content:"";position:absolute;inset:0;background:#d895aa;
+    clip-path:polygon(0 0,50% 58%,100% 0);z-index:3;transition:transform .6s;transform-origin:top}
+  .envelope:after{content:"";position:absolute;inset:0;background:#c47c96;
+    clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);z-index:2}
+  .seal{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);
+    width:48px;height:48px;border-radius:50%;background:#fff0f3;color:#a34f70;
+    display:grid;place-items:center;font-size:23px;box-shadow:0 3px 10px #71364b33}
+  .paper{position:absolute;z-index:1;left:7%;right:7%;bottom:8px;height:190px;
+    background:#fffaf8;border-radius:8px;display:flex;align-items:flex-start;justify-content:center;
+    padding:20px;color:#956477;font-family:Georgia,serif;font-size:17px}
+  button.open .envelope:before{transform:rotateX(180deg);z-index:0}
+  button.open .seal{opacity:0;transition:opacity .2s}
+  .hint{font-size:13px;color:#886475;margin-top:15px}
+  .letter{display:none;text-align:left;background:#fffaf8;border:1px solid #f0dce3;
+    border-radius:16px;padding:25px 22px;margin-top:22px;box-shadow:0 12px 32px #8f52651a;
+    line-height:1.9;font-size:15px;animation:rise .5s ease}
+  .letter.show{display:block}
+  .letter h2{text-align:center;font-family:Georgia,serif;font-weight:500;margin:0 0 16px;color:#a34f70}
+  .sign{text-align:right;margin-top:18px;color:#a34f70}
+  .tiny{text-align:center;font-size:11px;color:#9b7b89;margin-top:22px}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">A little note for the new year</div>
+  <h1>For Maruf ♡</h1>
+  <p class="sub">একটা ছোট্ট চিঠি, নতুন বছরের শুরুতে</p>
+  <button id="env" aria-expanded="false" aria-label="খাম খুলুন">
+    <div class="envelope">
+      <div class="paper">একটু সময় নিয়ে পড়ো…</div>
+      <div class="seal">♥</div>
+    </div>
+  </button>
+  <div class="hint" id="hint">খামটি খুলতে ট্যাপ করো ✨</div>
+  <section class="letter" id="letter">
+    <h2>Happy New Year 2027 ✨</h2>
+    <p>প্রিয় মারুফ,</p>
+    <p>নতুন একটা বছর শুরু হলো। এই সময়টায় তোমাকে কয়েকটা কথা জানাতে ইচ্ছে করল। পুরোনো বছরের কিছু স্মৃতি আর কিছু মুহূর্ত আমার মনে থেকে যাবে। সবকিছু হয়তো আমাদের ইচ্ছেমতো হয়নি, তবুও তোমার জন্য আমার শুভকামনা রইল।</p>
+    <p>আল্লাহ যেন তোমাকে সুস্থ রাখেন, শান্তিতে রাখেন এবং তোমার ভালো স্বপ্নগুলো পূরণ করেন। নতুন বছরটা তোমার জীবনে সুন্দর কিছু দিন, ভালো খবর আর অনেক আনন্দ নিয়ে আসুক।</p>
+    <p>ভালো থেকো। নতুন বছরের জন্য অনেক শুভকামনা।</p>
+    <p class="sign">— শুভকামনাসহ ❤️</p>
+  </section>
+  <div class="tiny">Made with warm wishes · 2027</div>
+</main>
+<script>
+  const button = document.getElementById('env');
+  const letter = document.getElementById('letter');
+  const hint = document.getElementById('hint');
+  button.addEventListener('click', () => {
+    const opened = button.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(opened));
+    letter.classList.toggle('show', opened);
+    hint.textContent = opened ? 'তোমার জন্য ছোট্ট একটি শুভকামনা ❤️' : 'খামটি খুলতে ট্যাপ করো ✨';
+  });
+</script>
+</body>
+</html>
